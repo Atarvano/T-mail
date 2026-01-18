@@ -1,0 +1,22 @@
+# Nixon Store OTP Viewer - Cloudflare Workers Configuration
+name = "mailtemp-api"
+main = "workers/api-worker/index.ts"
+compatibility_date = "2024-01-01"
+
+# D1 Database
+[[d1_databases]]
+binding = "DB"
+database_name = "mailtemp-db"
+database_id = "YOUR_DATABASE_ID_HERE"
+
+# Cron Triggers - cleanup setiap 10 menit
+[triggers]
+crons = ["*/10 * * * *"]
+
+# Environment variables
+[vars]
+ENVIRONMENT = "production"
+
+# Development settings
+[dev]
+port = 8787
