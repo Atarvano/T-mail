@@ -69,10 +69,10 @@ function formatTimeAgo(dateString) {
   const diffMin = Math.floor(diffSec / 60);
   const diffHour = Math.floor(diffMin / 60);
 
-  if (diffSec < 60) return 'Baru saja';
-  if (diffMin < 60) return `${diffMin} menit lalu`;
-  if (diffHour < 24) return `${diffHour} jam lalu`;
-  return date.toLocaleDateString('id-ID');
+  if (diffSec < 60) return 'Just now';
+  if (diffMin < 60) return `${diffMin}m ago`;
+  if (diffHour < 24) return `${diffHour}h ago`;
+  return date.toLocaleDateString('en-US');
 }
 
 // ========== SOUND NOTIFICATIONS ==========
@@ -96,11 +96,11 @@ async function enableSound() {
 
     soundEnabled = true;
     updateSoundUI(true);
-    showToast('Notifikasi suara diaktifkan');
+    showToast('Sound notifications enabled');
     return true;
   } catch (error) {
     console.warn('Could not enable sound:', error);
-    showToast('Tidak dapat mengaktifkan suara');
+    showToast('Could not enable sound');
     return false;
   }
 }
@@ -108,7 +108,7 @@ async function enableSound() {
 function disableSound() {
   soundEnabled = false;
   updateSoundUI(false);
-  showToast('Notifikasi suara dinonaktifkan');
+    showToast('Sound notifications disabled');
 }
 
 function updateSoundUI(enabled) {
@@ -119,11 +119,11 @@ function updateSoundUI(enabled) {
   if (enabled) {
     iconOff?.classList.add('hidden');
     iconOn?.classList.remove('hidden');
-    if (label) label.textContent = 'Nonaktifkan notifikasi suara';
+    if (label) label.textContent = 'Sound on';
   } else {
     iconOff?.classList.remove('hidden');
     iconOn?.classList.add('hidden');
-    if (label) label.textContent = 'Aktifkan notifikasi suara';
+    if (label) label.textContent = 'Sound off';
   }
 }
 
@@ -159,7 +159,7 @@ async function playNotificationSound() {
 
 function showVisualNotification() {
   const originalTitle = document.title;
-  document.title = '🔔 OTP Baru!';
+  document.title = '🔔 New OTP!';
   setTimeout(() => {
     document.title = originalTitle;
   }, 3000);
@@ -181,11 +181,11 @@ function setLoading(loading) {
 
   if (loading) {
     submitBtn?.setAttribute('disabled', 'true');
-    if (submitText) submitText.textContent = 'Memuat...';
+    if (submitText) submitText.textContent = 'Loading...';
     submitIcon?.classList.add('animate-spin-slow');
   } else {
     submitBtn?.removeAttribute('disabled');
-    if (submitText) submitText.textContent = 'Cek OTP';
+    if (submitText) submitText.textContent = 'Check OTP';
     submitIcon?.classList.remove('animate-spin-slow');
   }
 }
@@ -246,7 +246,7 @@ function renderEmails(emails) {
 // ========== COPY OTP ==========
 async function copyOTP(code, button) {
   if (!code) {
-    showToast('Tidak ada kode untuk disalin');
+    showToast('No code to copy');
     return;
   }
 
@@ -259,14 +259,14 @@ async function copyOTP(code, button) {
     copyIcon?.classList.add('hidden');
     checkIcon?.classList.remove('hidden');
 
-    showToast('Kode OTP disalin!');
+    showToast('OTP code copied!');
 
     setTimeout(() => {
       copyIcon?.classList.remove('hidden');
       checkIcon?.classList.add('hidden');
     }, 2000);
   } catch (error) {
-    showToast('Gagal menyalin kode');
+    showToast('Failed to copy code');
   }
 }
 
@@ -319,7 +319,7 @@ async function poll() {
 
     if (error.message.includes('429')) {
       pollInterval = Math.min(pollInterval * 2, 60000);
-      showToast('Terlalu banyak permintaan. Melambat...');
+      showToast('Too many requests. Slowing down...');
     }
   }
 
@@ -368,7 +368,7 @@ async function handleSubmit(event) {
   const remember = rememberCheck.checked;
 
   if (!emailName) {
-    showToast('Masukkan nama email');
+    showToast('Please enter email name');
     emailInput.focus();
     return;
   }

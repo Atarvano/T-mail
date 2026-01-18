@@ -1,15 +1,17 @@
 <!-- Parent: ../AGENTS.md -->
 # database/
 
+**Updated:** 2026-01-18
+
 ## Purpose
 
-Database schema dan migrations untuk Cloudflare D1 (SQLite).
+Database schema and migrations for Cloudflare D1 (SQLite).
 
 ## Key Files
 
-- `schema.sql` - Initial database schema dengan tabel:
-  - `domains` - Daftar domain email yang aktif
-  - `emails` - Email/OTP yang diterima
+- `schema.sql` - Initial database schema with tables:
+  - `domains` - List of active email domains
+  - `emails` - Received emails/OTPs
   - `rate_limits` - Rate limiting tracking
 
 ## For AI Agents
@@ -46,6 +48,6 @@ wrangler d1 execute mailtemp-db --command="SELECT * FROM emails ORDER BY created
 
 ### Important Notes
 
-- Gunakan `IF NOT EXISTS` untuk CREATE TABLE agar idempotent
-- Email auto-deleted setelah 1 jam via cron di API Worker
-- Rate limit entries juga di-cleanup bersama emails
+- Use `IF NOT EXISTS` for CREATE TABLE to ensure idempotency
+- Email auto-deleted after 1 hour via cron in API Worker
+- Rate limit entries also cleaned up together with emails

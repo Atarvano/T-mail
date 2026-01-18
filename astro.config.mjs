@@ -6,7 +6,7 @@ import cloudflare from '@astrojs/cloudflare';
 
 // https://astro.build/config
 export default defineConfig({
-  output: 'static', // Static site for Cloudflare Pages
+  output: 'static', // Static with on-demand API routes
   vite: {
     plugins: [tailwindcss()]
   },

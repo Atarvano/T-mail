@@ -1,52 +1,66 @@
 <!-- Parent: ../AGENTS.md -->
-# src/components/
+<!-- Generated: 2026-01-18 | Updated: 2026-01-18 -->
+
+# components
 
 ## Purpose
 
-Reusable Astro components untuk UI Nixon Store OTP Viewer.
+Reusable Astro components for the Nixon Mail UI. Each component is self-contained and follows Apple Light Mode design principles with responsive design.
 
 ## Key Files
 
-- `EmailInput.astro` - Form input email dengan domain selector, remember checkbox, dan sound toggle
-- `OTPCard.astro` - Display OTP cards dengan template untuk dynamic rendering
-- `EmptyState.astro` - Initial state sebelum user input email
-- `LoadingState.astro` - Loading spinner saat fetching data
-- `ErrorState.astro` - Error display dengan retry button
+| File | Description |
+|------|-------------|
+| `EmailInput.astro` | Dashed border email form with Copy/Refresh buttons |
+| `OTPCard.astro` | OTP display card with copy functionality |
+| `EmptyState.astro` | Initial state before user input |
+| `LoadingState.astro` | Loading spinner during fetch |
+| `ErrorState.astro` | Error display with retry button |
 
 ## For AI Agents
 
-### Component Props
+### Responsive Design Pattern
 
-```typescript
-// EmailInput.astro
-interface Props {
-  domains?: string[];  // Default: ['yejufav.tech']
-}
+All components use mobile-first responsive classes:
 
-// OTPCard.astro
-interface Props {
-  id?: string;  // Default: 'otp-container'
-}
+```html
+<!-- Text -->
+<p class="text-xs sm:text-sm">...</p>
+
+<!-- Padding -->
+<div class="p-4 sm:p-6">...</div>
+
+<!-- Layout -->
+<div class="flex flex-col sm:flex-row">...</div>
+
+<!-- Icons -->
+<svg class="w-4 h-4 sm:w-5 sm:h-5">...</svg>
 ```
 
-### Template System
+### Design System
 
-`OTPCard.astro` menggunakan `<template>` tags untuk dynamic content:
-- `#otp-card-template` - Template untuk setiap OTP card
-- `#no-otp-template` - Template untuk empty state
+| Token | Value | Usage |
+|-------|-------|-------|
+| `--accent` | #0071E3 | Primary blue |
+| `--bg-primary` | #FFFFFF | White background |
+| `--bg-secondary` | #F5F5F7 | Gray background |
+| `--success` | #34C759 | Success green |
+| `--error` | #FF3B30 | Error red |
 
-Templates di-clone dan di-populate oleh `polling.js`.
+### Important IDs (for JavaScript)
+
+| ID | Component | Purpose |
+|----|-----------|---------|
+| `#email-form` | EmailInput | Form element |
+| `#email-input` | EmailInput | Text input |
+| `#submit-btn` | EmailInput | Submit button |
+| `#otp-container` | OTPCard | Results container |
+| `#empty-state` | EmptyState | Empty view |
+| `#loading-state` | LoadingState | Loading view |
+| `#error-state` | ErrorState | Error view |
 
 ### Styling Guidelines
 
-- Gunakan Tailwind utility classes langsung di HTML
-- Hindari scoped `<style>` dengan `@apply` (Tailwind v4 issue)
-- Custom styles taruh di `src/styles/global.css`
-
-### Important IDs
-
-Form dan UI elements menggunakan IDs untuk JavaScript:
-- `#email-form`, `#email-input`, `#domain-select`
-- `#submit-btn`, `#submit-text`, `#submit-icon`
-- `#sound-toggle`, `#sound-icon-on`, `#sound-icon-off`
-- `#otp-container`, `#empty-state`, `#loading-state`, `#error-state`
+- Use Tailwind utility classes directly
+- Avoid scoped `<style>` with `@apply`
+- Custom styles go in `src/styles/global.css`

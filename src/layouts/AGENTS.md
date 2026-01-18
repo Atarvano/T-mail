@@ -1,13 +1,17 @@
 <!-- Parent: ../AGENTS.md -->
-# src/layouts/
+<!-- Generated: 2026-01-18 | Updated: 2026-01-18 -->
+
+# layouts
 
 ## Purpose
 
-Base layouts untuk halaman Astro.
+Base layouts for Astro pages.
 
 ## Key Files
 
-- `Layout.astro` - Main layout dengan header, footer, dan slot untuk content
+| File | Description |
+|------|-------------|
+| `Layout.astro` | Main layout with header, footer, and slot for content |
 
 ## For AI Agents
 
@@ -18,9 +22,9 @@ Base layouts untuk halaman Astro.
 <html lang="id">
   <head><!-- meta, fonts, title --></head>
   <body>
-    <header><!-- Nixon Store branding --></header>
+    <header><!-- Nixon Mail branding --></header>
     <main><slot /></main>
-    <footer><!-- copyright --></footer>
+    <footer><!-- System Active status + copyright --></footer>
   </body>
 </html>
 ```
@@ -29,18 +33,28 @@ Base layouts untuk halaman Astro.
 
 ```typescript
 interface Props {
-  title?: string;  // Default: 'Nixon Store - OTP Viewer'
+  title?: string;  // Default: 'Nixon Mail - Free Temporary Email'
 }
 ```
 
 ### Includes
 
-- Google Fonts (Inter)
-- Global CSS import
-- Favicon reference
+- Google Fonts (Inter: 400, 500, 600, 700, 800 weights)
+- Global CSS import (`../styles/global.css`)
+- Favicon reference (`/favicon.svg`)
+- Meta tags (viewport, description, theme-color)
 
 ### Styling
 
-- Apple-inspired design
-- Sticky header dengan backdrop blur
-- Responsive container (max-w-2xl)
+- Apple-inspired design with glass morphism
+- Sticky header with backdrop blur (`.glass` class)
+- Responsive container (max-w-6xl)
+- Footer with system status indicator (green dot)
+- Mobile-first responsive design (sm: breakpoints)
+
+### Important Notes
+
+- Language set to "id" (Indonesian) in html tag
+- Header centers "Nixon Mail" branding only
+- Footer shows "System Active" status with animated dot
+- All spacing uses responsive classes (text-xs sm:text-sm, py-3 sm:py-4, etc.)

@@ -1,7 +1,7 @@
 ---
 /**
  * EmailInput Component
- * Input form untuk memasukkan email dan memilih domain
+ * Apple-inspired email input with dashed border box - Responsive
  */
 
 interface Props {
@@ -11,83 +11,110 @@ interface Props {
 const { domains = ['yejufav.tech'] } = Astro.props;
 ---
 
-<div class="card p-8" id="email-form-card">
-  <form id="email-form" class="space-y-5">
-    <!-- Email Input -->
-    <div>
-      <label for="email-input" class="block text-sm font-semibold text-gray-700 mb-3">
-        Alamat Email
-      </label>
-      <div class="flex gap-2 items-center">
+<div class="email-box transition-all duration-300" id="email-form-card">
+  <div class="mb-3 sm:mb-4">
+    <label for="email-input" class="block text-xs sm:text-sm font-semibold text-gray-700 mb-1">
+      Your Temporary Email Address
+    </label>
+  </div>
+
+  <form id="email-form" class="space-y-3 sm:space-y-4">
+    <!-- Email Display - Stack on mobile, inline on larger screens -->
+    <div class="flex flex-col sm:flex-row sm:items-center gap-2 p-3 sm:p-4 rounded-xl" style="background: var(--bg-secondary);">
+      <div class="flex items-center gap-1 flex-1 min-w-0">
         <input
           type="text"
           id="email-input"
           name="email"
-          placeholder="nama.akun"
-          class="input-field flex-1"
+          placeholder="your.email"
+          class="flex-1 min-w-0 bg-transparent border-none outline-none text-base sm:text-lg font-medium text-gray-900 placeholder-gray-400"
           autocomplete="off"
           autocapitalize="off"
           spellcheck="false"
           required
         />
-        <span class="flex items-center px-3 text-gray-500 font-semibold text-lg">@</span>
-        <select id="domain-select" name="domain" class="input-field w-auto min-w-[180px]">
+        <span class="text-gray-400 font-medium flex-shrink-0">@</span>
+        <select id="domain-select" name="domain" class="bg-transparent border-none outline-none text-base sm:text-lg font-medium text-gray-900 cursor-pointer min-w-0 max-w-[140px] sm:max-w-none truncate">
           {domains.map((domain) => (
             <option value={domain}>{domain}</option>
           ))}
         </select>
       </div>
-      <p class="mt-3 text-sm text-gray-500 flex items-center gap-2">
-        <svg class="w-4 h-4 text-blue-500" fill="currentColor" viewBox="0 0 20 20">
-          <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/>
+
+      <!-- Copy Button -->
+      <button type="button" id="copy-email-btn" class="copy-btn flex-shrink-0 hidden sm:flex" title="Copy email">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
         </svg>
-        Masukkan nama email tanpa @domain
-      </p>
+      </button>
     </div>
 
-    <!-- Remember Me -->
-    <div class="flex items-center gap-2.5">
-      <input
-        type="checkbox"
-        id="remember-email"
-        name="remember"
-        class="w-4 h-4 text-blue-500 border-gray-300 rounded focus:ring-blue-500 focus:ring-2 cursor-pointer"
-      />
-      <label for="remember-email" class="text-sm text-gray-700 font-medium cursor-pointer select-none">
-        Ingat email saya
+    <!-- Action Buttons - Stack on mobile -->
+    <div class="flex flex-col sm:flex-row gap-2 sm:gap-3">
+      <button type="submit" id="submit-btn" class="btn-primary flex-1 py-3 sm:py-3.5 text-sm sm:text-base">
+        <svg id="submit-icon" class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+        </svg>
+        <span id="submit-text">Copy</span>
+      </button>
+      <button type="button" id="refresh-btn" class="btn-secondary py-3 sm:py-3.5 text-sm sm:text-base">
+        <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+        </svg>
+        <span>Refresh</span>
+      </button>
+    </div>
+
+    <!-- Options Row - Stack on very small screens -->
+    <div class="flex flex-col xs:flex-row items-start xs:items-center justify-between gap-3 pt-3 sm:pt-4 border-t" style="border-color: var(--border-light);">
+      <!-- Remember Me -->
+      <label class="flex items-center gap-2 cursor-pointer group">
+        <input
+          type="checkbox"
+          id="remember-email"
+          name="remember"
+          class="w-4 h-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500 focus:ring-2 cursor-pointer"
+        />
+        <span class="text-xs sm:text-sm text-gray-600 group-hover:text-gray-900 transition-colors">
+          Remember email
+        </span>
       </label>
-    </div>
 
-    <!-- Submit Button -->
-    <button type="submit" id="submit-btn" class="btn-primary w-full flex items-center justify-center gap-2.5">
-      <svg id="submit-icon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-      </svg>
-      <span id="submit-text" class="font-semibold">Cek OTP</span>
-    </button>
-  </form>
-
-  <!-- Sound Toggle -->
-  <div class="mt-6 pt-6 border-t border-gray-200">
-    <button
-      id="sound-toggle"
-      type="button"
-      class="flex items-center gap-2.5 text-sm text-gray-600 hover:text-gray-900 transition-colors group"
-    >
-      <div class="w-9 h-9 rounded-xl bg-gray-100 group-hover:bg-gray-200 flex items-center justify-center transition-colors">
-        <svg id="sound-icon-off" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <!-- Sound Toggle -->
+      <button
+        id="sound-toggle"
+        type="button"
+        class="flex items-center gap-2 text-xs sm:text-sm text-gray-500 hover:text-gray-900 transition-colors"
+      >
+        <svg id="sound-icon-off" class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" />
         </svg>
-        <svg id="sound-icon-on" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <svg id="sound-icon-on" class="w-4 h-4 sm:w-5 sm:h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
         </svg>
-      </div>
-      <span id="sound-label" class="font-medium">Aktifkan notifikasi suara</span>
-    </button>
-  </div>
+        <span id="sound-label">Sound off</span>
+      </button>
+    </div>
+  </form>
 </div>
 
 <script>
-  // Form handling is done in polling.js
+  // Copy email button handler
+  const copyEmailBtn = document.getElementById('copy-email-btn');
+  const emailInput = document.getElementById('email-input') as HTMLInputElement;
+  const domainSelect = document.getElementById('domain-select') as HTMLSelectElement;
+
+  copyEmailBtn?.addEventListener('click', async () => {
+    const email = `${emailInput?.value || 'email'}@${domainSelect?.value}`;
+    try {
+      await navigator.clipboard.writeText(email);
+      // Show toast via the global function
+      if (typeof (window as any).showToast === 'function') {
+        (window as any).showToast('Email copied!');
+      }
+    } catch (err) {
+      console.error('Failed to copy:', err);
+    }
+  });
 </script>

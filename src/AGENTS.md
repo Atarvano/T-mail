@@ -1,30 +1,34 @@
 <!-- Parent: ../AGENTS.md -->
-# src/
+<!-- Generated: 2026-01-18 | Updated: 2026-01-18 -->
+
+# src
 
 ## Purpose
 
-Frontend source code untuk Nixon Store OTP Viewer. Berisi Astro components, pages, scripts, dan styles.
+Frontend source code for Nixon Mail. Contains Astro components, pages, API routes, scripts, and styles.
 
 ## Key Files
 
-Tidak ada file langsung di direktori ini - semua diorganisir dalam subdirectories.
+None directly in this directory - organized in subdirectories.
 
 ## Subdirectories
 
-- `components/` - Reusable Astro components - see [components/AGENTS.md](components/AGENTS.md)
-- `layouts/` - Page layouts - see [layouts/AGENTS.md](layouts/AGENTS.md)
-- `pages/` - Astro pages (routing) - see [pages/AGENTS.md](pages/AGENTS.md)
-- `scripts/` - Client-side JavaScript - see [scripts/AGENTS.md](scripts/AGENTS.md)
-- `styles/` - Global CSS dan Tailwind config - see [styles/AGENTS.md](styles/AGENTS.md)
+| Directory | Purpose |
+|-----------|---------|
+| `components/` | Reusable Astro components (see `components/AGENTS.md`) |
+| `layouts/` | Page layouts (see `layouts/AGENTS.md`) |
+| `pages/` | Astro pages and API routes (see `pages/AGENTS.md`) |
+| `scripts/` | Client-side JavaScript (see `scripts/AGENTS.md`) |
+| `styles/` | Global CSS and Tailwind config (see `styles/AGENTS.md`) |
 
 ## For AI Agents
 
 ### Component Architecture
 
 ```
-Layout.astro (base layout)
-└── index.astro (main page)
-    ├── EmailInput.astro (form)
+Layout.astro (base layout - Nixon Mail branding)
+└── index.astro (main page with hero)
+    ├── EmailInput.astro (dashed box form)
     ├── EmptyState.astro (initial view)
     ├── LoadingState.astro (loading spinner)
     ├── ErrorState.astro (error display)
@@ -33,14 +37,16 @@ Layout.astro (base layout)
 
 ### Working Guidelines
 
-- Semua komponen menggunakan Astro syntax (`.astro` files)
-- Tidak ada React/Vue/Svelte - pure Astro + vanilla JS
-- Client-side interactivity via `<script>` tags atau `src/scripts/`
-- Styles menggunakan Tailwind utility classes
-- UI text dalam Bahasa Indonesia
+- All components use Astro syntax (`.astro` files)
+- No React/Vue/Svelte - pure Astro + vanilla JS
+- Client-side interactivity via `<script>` tags or `src/scripts/`
+- Styles use Tailwind utility classes
+- UI text in English
+- **Responsive**: Always use `sm:` breakpoints for mobile-first design
 
 ### Important Notes
 
-- `polling.js` handles semua client-side logic (form, polling, sound, copy)
-- Templates untuk dynamic content ada di `OTPCard.astro` (`<template>` tags)
-- Global styles di `styles/global.css` - hindari scoped `<style>` dengan `@apply`
+- `polling.js` handles all client-side logic
+- Templates for dynamic content in `OTPCard.astro` (`<template>` tags)
+- Global styles in `styles/global.css`
+- API routes in `pages/api/` directory (emails.ts, domains.ts, health.ts)

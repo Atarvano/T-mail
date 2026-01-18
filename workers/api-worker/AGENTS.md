@@ -1,17 +1,19 @@
 <!-- Parent: ../AGENTS.md -->
 # workers/api-worker/
 
+**Updated: 2026-01-18**
+
 ## Purpose
 
-REST API Worker untuk Nixon Store OTP Viewer. Menyediakan endpoints untuk frontend dan menjalankan cron cleanup.
+REST API Worker for Nixon Store OTP Viewer. Provides endpoints for the frontend and runs cron cleanup tasks.
 
 ## Key Files
 
-- `index.ts` - Main worker dengan:
-  - `GET /api/emails?email=xxx` - Get emails untuk alamat tertentu
-  - `GET /api/domains` - Get daftar domain aktif
-  - `GET /api/health` - Health check
-  - Cron handler untuk cleanup
+- `index.ts` - Main worker with:
+  - `GET /api/emails?email=xxx` - Get emails for a specific address
+  - `GET /api/domains` - Get list of active domains
+  - `GET /api/health` - Health check endpoint
+  - Cron handler for cleanup tasks
 
 ## For AI Agents
 
@@ -56,7 +58,7 @@ Deletes:
 
 ### Error Responses
 
-All errors return JSON with Indonesian messages:
+All errors return JSON (some messages in Indonesian):
 ```json
 { "error": "Terlalu banyak permintaan. Coba lagi dalam 1 menit." }
 ```
@@ -72,5 +74,13 @@ wrangler deploy
 
 - `checkRateLimit(db, ip, email)` - Check and record rate limit
 - `validateEmail(email, db)` - Validate email format and domain
-- `cleanupOldData(db)` - Batch delete old records
+- `cleanupOldData(db)` - Batch delete old records (100 at a time)
 - `corsHeaders()` - CORS headers for frontend
+- `jsonResponse(data, status)` - Consistent JSON responses
+- `errorResponse(message, status)` - Consistent error responses
+
+### CORS Configuration
+
+- `Access-Control-Allow-Origin: *` - All origins allowed
+- `Access-Control-Allow-Methods: GET, OPTIONS`
+- `Access-Control-Allow-Headers: Content-Type`

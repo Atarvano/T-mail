@@ -1,19 +1,21 @@
 <!-- Parent: ../AGENTS.md -->
 # public/sounds/
 
+**Updated:** 2026-01-18
+
 ## Purpose
 
-Audio files untuk notifications.
+Audio files for notifications.
 
 ## Key Files
 
-Direktori ini saat ini kosong. Sound notification diimplementasikan menggunakan Web Audio API (generated beep) instead of audio files.
+This directory is currently empty. Sound notifications are implemented using Web Audio API (generated beep) instead of audio files.
 
 ## For AI Agents
 
 ### Current Implementation
 
-Sound notification menggunakan programmatic beep via Web Audio API di `src/scripts/polling.js`:
+Sound notifications use programmatic beep via Web Audio API in `src/scripts/polling.js`:
 
 ```javascript
 const oscillator = audioContext.createOscillator();
@@ -23,10 +25,10 @@ oscillator.type = 'sine';
 
 ### Adding Custom Sound (Optional)
 
-Jika ingin menggunakan custom audio file:
+If you want to use custom audio files:
 
-1. Tambahkan file MP3/WAV ke direktori ini (e.g., `notification.mp3`)
-2. Update `polling.js` untuk load dan play file:
+1. Add MP3/WAV file to this directory (e.g., `notification.mp3`)
+2. Update `polling.js` to load and play file:
 
 ```javascript
 const response = await fetch('/sounds/notification.mp3');
@@ -36,6 +38,6 @@ const audioBuffer = await audioContext.decodeAudioData(arrayBuffer);
 
 ### Important Notes
 
-- Audio files harus kecil (< 50KB recommended)
+- Audio files should be small (< 50KB recommended)
 - Supported formats: MP3, WAV, OGG
-- User interaction required sebelum audio bisa diplay (browser policy)
+- User interaction required before audio can play (browser policy)

@@ -1,15 +1,17 @@
 <!-- Parent: ../AGENTS.md -->
 # workers/
 
+**Updated: 2026-01-18**
+
 ## Purpose
 
-Cloudflare Workers untuk backend functionality. Terdiri dari dua workers terpisah:
-1. **Email Worker** - Menerima dan memproses email dari Cloudflare Email Routing
-2. **API Worker** - Menyediakan REST API untuk frontend
+Cloudflare Workers for backend functionality. Consists of two separate workers:
+1. **Email Worker** - Receives and processes emails from Cloudflare Email Routing
+2. **API Worker** - Provides REST API for the frontend
 
 ## Key Files
 
-Tidak ada file langsung di direktori ini.
+No files directly in this directory.
 
 ## Subdirectories
 
@@ -20,10 +22,10 @@ Tidak ada file langsung di direktori ini.
 
 ### Deployment
 
-Kedua workers di-deploy secara terpisah:
+Both workers are deployed separately:
 
 ```bash
-# API Worker (dari root)
+# API Worker (from root)
 wrangler deploy
 
 # Email Worker
@@ -32,17 +34,17 @@ cd workers/email-worker && wrangler deploy
 
 ### Shared Database
 
-Kedua workers menggunakan D1 database yang sama (`mailtemp-db`). Pastikan `database_id` sama di kedua `wrangler.toml`.
+Both workers use the same D1 database (`mailtemp-db`). Ensure `database_id` is identical in both `wrangler.toml` files.
 
 ### Worker Communication
 
-Workers tidak berkomunikasi langsung. Flow:
-1. Email masuk → Email Worker → Save ke D1
+Workers do not communicate directly. Flow:
+1. Incoming email → Email Worker → Save to D1
 2. Frontend request → API Worker → Query D1 → Response
 
 ### Important Notes
 
-- Workers ditulis dalam TypeScript
-- Gunakan `env.DB` untuk akses D1 database
-- Email Worker menggunakan `postal-mime` untuk parsing
-- API Worker handle CORS dan rate limiting
+- Workers are written in TypeScript
+- Use `env.DB` for D1 database access
+- Email Worker uses `postal-mime` for parsing
+- API Worker handles CORS and rate limiting

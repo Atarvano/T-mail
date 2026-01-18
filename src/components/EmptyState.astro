@@ -1,47 +1,49 @@
 ---
 /**
  * EmptyState Component
- * Shown when no email is being tracked
+ * Apple-inspired empty state display - Responsive
  */
 ---
 
 <div id="empty-state" class="hidden">
-  <div class="card p-10 text-center animate-fade-in">
-    <div class="empty-icon">
-      <svg class="w-10 h-10 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+  <div class="card p-8 sm:p-12 text-center animate-fade-in">
+    <!-- Icon -->
+    <div class="empty-icon w-16 h-16 sm:w-20 sm:h-20">
+      <svg class="w-8 h-8 sm:w-10 sm:h-10 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 19v-8.93a2 2 0 01.89-1.664l7-4.666a2 2 0 012.22 0l7 4.666A2 2 0 0121 10.07V19M3 19a2 2 0 002 2h14a2 2 0 002-2M3 19l6.75-4.5M21 19l-6.75-4.5M3 10l6.75 4.5M21 10l-6.75 4.5m0 0l-1.14.76a2 2 0 01-2.22 0l-1.14-.76" />
       </svg>
     </div>
-    <h3 class="text-xl font-semibold text-gray-900 mb-3">Masukkan Email Anda</h3>
-    <p class="text-sm text-gray-500 max-w-sm mx-auto leading-relaxed">
-      Masukkan alamat email Anda di atas untuk melihat kode OTP yang dikirim ke email tersebut.
+
+    <h3 class="text-lg sm:text-xl font-semibold text-gray-900 mb-2 sm:mb-3">Enter Your Email</h3>
+    <p class="text-xs sm:text-sm text-gray-500 max-w-sm mx-auto leading-relaxed mb-6 sm:mb-8">
+      Enter your email address above to view OTP codes sent to that address.
     </p>
-    
+
     <!-- Features list -->
-    <div class="mt-8 space-y-3 text-left max-w-xs mx-auto">
-      <div class="flex items-start gap-3">
-        <div class="w-5 h-5 rounded-full bg-green-100 flex items-center justify-center flex-shrink-0 mt-0.5">
-          <svg class="w-3 h-3 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+    <div class="space-y-2 sm:space-y-3 text-left max-w-xs mx-auto">
+      <div class="flex items-start gap-2 sm:gap-3">
+        <div class="w-5 h-5 sm:w-6 sm:h-6 rounded-full flex items-center justify-center flex-shrink-0" style="background: var(--success-light);">
+          <svg class="w-3 h-3 sm:w-3.5 sm:h-3.5" style="color: var(--success);" fill="currentColor" viewBox="0 0 20 20">
             <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
           </svg>
         </div>
-        <p class="text-sm text-gray-600">Update otomatis setiap beberapa detik</p>
+        <p class="text-xs sm:text-sm text-gray-600">Auto-refresh every few seconds</p>
       </div>
-      <div class="flex items-start gap-3">
-        <div class="w-5 h-5 rounded-full bg-green-100 flex items-center justify-center flex-shrink-0 mt-0.5">
-          <svg class="w-3 h-3 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+      <div class="flex items-start gap-2 sm:gap-3">
+        <div class="w-5 h-5 sm:w-6 sm:h-6 rounded-full flex items-center justify-center flex-shrink-0" style="background: var(--success-light);">
+          <svg class="w-3 h-3 sm:w-3.5 sm:h-3.5" style="color: var(--success);" fill="currentColor" viewBox="0 0 20 20">
             <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
           </svg>
         </div>
-        <p class="text-sm text-gray-600">Notifikasi suara untuk OTP baru</p>
+        <p class="text-xs sm:text-sm text-gray-600">Sound notification for new OTP</p>
       </div>
-      <div class="flex items-start gap-3">
-        <div class="w-5 h-5 rounded-full bg-green-100 flex items-center justify-center flex-shrink-0 mt-0.5">
-          <svg class="w-3 h-3 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+      <div class="flex items-start gap-2 sm:gap-3">
+        <div class="w-5 h-5 sm:w-6 sm:h-6 rounded-full flex items-center justify-center flex-shrink-0" style="background: var(--success-light);">
+          <svg class="w-3 h-3 sm:w-3.5 sm:h-3.5" style="color: var(--success);" fill="currentColor" viewBox="0 0 20 20">
             <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
           </svg>
         </div>
-        <p class="text-sm text-gray-600">Salin kode dengan satu klik</p>
+        <p class="text-xs sm:text-sm text-gray-600">One-click copy to clipboard</p>
       </div>
     </div>
   </div>

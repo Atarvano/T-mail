@@ -1,26 +1,29 @@
 <!-- Parent: ../AGENTS.md -->
 # public/
 
+**Updated:** 2026-01-18
+
 ## Purpose
 
-Static assets yang di-serve langsung tanpa processing. Termasuk favicon dan notification sounds.
+Static assets served directly without processing. Includes favicon and notification sounds.
 
 ## Key Files
 
 - `favicon.svg` - Site favicon (blue gradient email icon)
+- `.assetsignore` - Asset ignore configuration
 
 ## Subdirectories
 
-- `sounds/` - Audio files untuk notifications - see [sounds/AGENTS.md](sounds/AGENTS.md)
+- `sounds/` - Audio files for notifications - see [sounds/AGENTS.md](sounds/AGENTS.md)
 
 ## For AI Agents
 
 ### Asset Handling
 
-- Files di `public/` tersedia di root URL (e.g., `/favicon.svg`)
-- Tidak di-process oleh Vite/Astro
-- Untuk images yang perlu optimization, taruh di `src/assets/` instead
+- Files in `public/` are available at root URL (e.g., `/favicon.svg`)
+- Not processed by Vite/Astro
+- For images that need optimization, put in `src/assets/` instead
 
 ### Adding New Assets
 
-Cukup drop file ke direktori ini. Akan otomatis tersedia di production.
+Simply drop files into this directory. They will automatically be available in production.

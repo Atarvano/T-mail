@@ -10,12 +10,135 @@ import ErrorState from '../components/ErrorState.astro';
 const defaultDomains = ['yejufav.tech'];
 ---
 
-<Layout title="Nixon Store - OTP Viewer">
-  <div class="space-y-6">
-    <!-- Email Input Form -->
-    <EmailInput domains={defaultDomains} />
+<Layout title="Nixon Mail - Free Temporary Email">
+  <!-- Hero Section with Illustration -->
+  <section class="hero-container mx-3 sm:mx-4 lg:mx-auto max-w-6xl mt-4 sm:mt-6 lg:mt-8">
+    <div class="grid grid-cols-1 lg:grid-cols-2 min-h-[auto] lg:min-h-[500px]">
+      <!-- Left Content -->
+      <div class="hero-content flex flex-col justify-center py-6 sm:py-8 lg:py-12 px-4 sm:px-6 lg:px-12">
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight mb-3 sm:mb-4 text-gray-900 leading-tight">
+          Free Temporary<br />Email.
+        </h1>
+        <p class="text-base sm:text-lg mb-6 sm:mb-8 text-gray-600 max-w-md leading-relaxed">
+          Receive emails anonymously with our free, private, and secure temporary email address generator.
+        </p>
 
-    <!-- States Container -->
+        <!-- Feature Badges -->
+        <div class="flex flex-wrap gap-2 sm:gap-3 mb-6 sm:mb-8">
+          <span class="feature-badge text-xs sm:text-sm">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            Valid for 1 hour
+          </span>
+          <span class="feature-badge text-xs sm:text-sm">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+            </svg>
+            Free
+          </span>
+          <span class="feature-badge text-xs sm:text-sm">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+            </svg>
+            Secure
+          </span>
+        </div>
+
+        <!-- Email Input Box -->
+        <EmailInput domains={defaultDomains} />
+      </div>
+
+      <!-- Right Illustration - Hidden on mobile, visible on lg+ -->
+      <div class="hidden lg:block relative">
+        <div class="illustration-container">
+          <!-- Stars -->
+          <div class="star w-1 h-1" style="top: 15%; left: 20%; animation-delay: 0s;"></div>
+          <div class="star w-1.5 h-1.5" style="top: 25%; left: 60%; animation-delay: 0.5s;"></div>
+          <div class="star w-1 h-1" style="top: 40%; left: 30%; animation-delay: 1s;"></div>
+          <div class="star w-2 h-2" style="top: 20%; left: 80%; animation-delay: 1.5s;"></div>
+          <div class="star w-1 h-1" style="top: 55%; left: 75%; animation-delay: 0.7s;"></div>
+          <div class="star w-1.5 h-1.5" style="top: 35%; left: 45%; animation-delay: 1.2s;"></div>
+
+          <!-- Saturn-like Planet -->
+          <div class="absolute" style="top: 10%; left: 15%;">
+            <svg width="80" height="60" viewBox="0 0 80 60" fill="none" class="animate-float" style="animation-delay: 0.5s;">
+              <!-- Ring -->
+              <ellipse cx="40" cy="30" rx="38" ry="8" stroke="#D1D1D6" stroke-width="2" fill="none" />
+              <!-- Planet -->
+              <circle cx="40" cy="30" r="18" fill="url(#planet-gradient-1)" />
+              <defs>
+                <linearGradient id="planet-gradient-1" x1="22" y1="12" x2="58" y2="48">
+                  <stop offset="0%" stop-color="#E8E8ED" />
+                  <stop offset="100%" stop-color="#C7C7CC" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+
+          <!-- Main Mailbox Illustration -->
+          <div class="absolute animate-float" style="top: 20%; left: 25%; right: 5%;">
+            <svg viewBox="0 0 300 280" fill="none" class="w-full h-auto max-w-[350px]">
+              <!-- Ground/Hills -->
+              <ellipse cx="150" cy="265" rx="130" ry="15" fill="#E5E5EA" />
+              <ellipse cx="80" cy="260" rx="60" ry="10" fill="#D1D1D6" />
+              <ellipse cx="220" cy="262" rx="50" ry="8" fill="#D1D1D6" />
+
+              <!-- Mailbox Post -->
+              <rect x="143" y="150" width="14" height="110" fill="url(#post-gradient)" rx="2" />
+
+              <!-- Mailbox Body -->
+              <g transform="translate(95, 60)">
+                <!-- Main body -->
+                <rect x="0" y="30" width="110" height="65" rx="8" fill="url(#mailbox-gradient)" />
+                <!-- Top curve -->
+                <path d="M0 55 Q55 0 110 55" fill="url(#mailbox-gradient)" />
+                <!-- Door -->
+                <rect x="10" y="45" width="90" height="40" rx="4" fill="#0071E3" />
+                <!-- Mail slot lines -->
+                <rect x="25" y="60" width="35" height="4" rx="2" fill="white" opacity="0.9" />
+                <rect x="25" y="70" width="25" height="4" rx="2" fill="white" opacity="0.7" />
+                <!-- Flag -->
+                <rect x="100" y="35" width="6" height="30" fill="#FF3B30" rx="1" />
+                <path d="M106 35 L125 45 L106 55 Z" fill="#FF3B30" />
+              </g>
+
+              <!-- Moon -->
+              <circle cx="260" cy="100" r="30" fill="url(#moon-gradient)" />
+              <circle cx="250" cy="95" r="5" fill="#C7C7CC" opacity="0.5" />
+              <circle cx="270" cy="110" r="3" fill="#C7C7CC" opacity="0.4" />
+              <circle cx="255" cy="115" r="4" fill="#C7C7CC" opacity="0.3" />
+
+              <!-- Small planet -->
+              <circle cx="40" cy="180" r="25" fill="url(#small-planet-gradient)" />
+
+              <defs>
+                <linearGradient id="post-gradient" x1="143" y1="150" x2="157" y2="260">
+                  <stop offset="0%" stop-color="#1D1D1F" />
+                  <stop offset="100%" stop-color="#3A3A3C" />
+                </linearGradient>
+                <linearGradient id="mailbox-gradient" x1="0" y1="0" x2="110" y2="95">
+                  <stop offset="0%" stop-color="#0A84FF" />
+                  <stop offset="100%" stop-color="#0071E3" />
+                </linearGradient>
+                <linearGradient id="moon-gradient" x1="230" y1="70" x2="290" y2="130">
+                  <stop offset="0%" stop-color="#F5F5F7" />
+                  <stop offset="100%" stop-color="#D1D1D6" />
+                </linearGradient>
+                <linearGradient id="small-planet-gradient" x1="15" y1="155" x2="65" y2="205">
+                  <stop offset="0%" stop-color="#E5E5EA" />
+                  <stop offset="100%" stop-color="#C7C7CC" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Results Section -->
+  <section class="max-w-3xl mx-auto px-3 sm:px-4 py-6 sm:py-8">
     <div class="transition-all duration-300">
       <EmptyState />
       <LoadingState />
@@ -24,15 +147,13 @@ const defaultDomains = ['yejufav.tech'];
     </div>
 
     <!-- Polling Status Indicator -->
-    <div id="polling-status" class="hidden">
-      <div class="card p-4 bg-gradient-to-r from-green-50 to-emerald-50 border-green-200">
-        <div class="flex items-center justify-center gap-3">
-          <div class="status-dot active"></div>
-          <span class="text-sm font-semibold text-green-700">Memperbarui otomatis setiap beberapa detik...</span>
-        </div>
+    <div id="polling-status" class="hidden mt-4 sm:mt-6">
+      <div class="status-pill mx-auto w-fit text-xs sm:text-sm">
+        <div class="status-dot active"></div>
+        <span>Auto-refreshing every few seconds...</span>
       </div>
     </div>
-  </div>
+  </section>
 </Layout>
 
 <script src="../scripts/polling.js"></script>
