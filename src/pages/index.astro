@@ -11,24 +11,26 @@ const defaultDomains = ['yejufav.tech'];
 ---
 
 <Layout title="Nixon Store - OTP Viewer">
-  <div class="max-w-2xl mx-auto px-4">
+  <div class="space-y-6">
     <!-- Email Input Form -->
     <EmailInput domains={defaultDomains} />
 
     <!-- States Container -->
-    <div class="mt-6">
+    <div class="transition-all duration-300">
       <EmptyState />
       <LoadingState />
       <ErrorState />
       <OTPCard />
     </div>
 
-    <!-- Polling Status -->
-    <div id="polling-status" class="mt-4 text-center text-sm text-gray-400 hidden">
-      <span class="inline-flex items-center gap-1">
-        <span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
-        Memperbarui otomatis...
-      </span>
+    <!-- Polling Status Indicator -->
+    <div id="polling-status" class="hidden">
+      <div class="card p-4 bg-gradient-to-r from-green-50 to-emerald-50 border-green-200">
+        <div class="flex items-center justify-center gap-3">
+          <div class="status-dot active"></div>
+          <span class="text-sm font-semibold text-green-700">Memperbarui otomatis setiap beberapa detik...</span>
+        </div>
+      </div>
     </div>
   </div>
 </Layout>
