@@ -1,0 +1,40 @@
+---
+/**
+ * EmptyState Component
+ * Shown when no email is selected or during initial load
+ */
+---
+
+<div id="empty-state" class="card p-8 text-center">
+  <div class="w-20 h-20 mx-auto mb-6 bg-gradient-to-br from-blue-100 to-blue-50 rounded-2xl flex items-center justify-center">
+    <svg class="w-10 h-10 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" />
+    </svg>
+  </div>
+  <h2 class="text-xl font-semibold text-gray-900 mb-2">Lihat Kode OTP Anda</h2>
+  <p class="text-gray-500 max-w-sm mx-auto">
+    Masukkan alamat email Canva Anda untuk melihat kode OTP yang dikirimkan.
+    Kode akan muncul secara otomatis.
+  </p>
+
+  <div class="mt-6 flex items-center justify-center gap-4 text-sm text-gray-400">
+    <div class="flex items-center gap-1">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+      </svg>
+      <span>Aman</span>
+    </div>
+    <div class="flex items-center gap-1">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+      </svg>
+      <span>Cepat</span>
+    </div>
+    <div class="flex items-center gap-1">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+      </svg>
+      <span>Mudah</span>
+    </div>
+  </div>
+</div>
